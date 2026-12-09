@@ -1,32 +1,49 @@
 # Issue tracker: Backlog.md
 
-Issues and specs live in Backlog.md under `<backlog-directory>`.
+<!-- human -->
+
+## Human tracker: Backlog.md
+
+Requests live in Backlog.md under `<backlog-directory>`, with the label `origin:human`.
+
+- **Create a request**: `backlog task create "<title>" --type <category> --labels origin:human --desc "<body>"`.
+- **List requests**: `backlog task list --plain`, then keep the entries with `origin:human`.
+- **Close a request**: `backlog task edit <id> --status Done`. Only humans close requests.
+
+<!-- /human -->
+<!-- agent -->
+
+## Agent tracker: Backlog.md
+
+Items live in Backlog.md under `<backlog-directory>`. <!-- same-tracker -->Every item carries the label `origin:agent`.<!-- /same-tracker -->
 
 <!-- shared -->
+
 Share the backlog through normal Git commits and pushes.
+
 <!-- /shared -->
 <!-- local -->
-Keep the backlog files and task references local.
+
+Keep the backlog files and item references local.
+
 <!-- /local -->
 
-Run `backlog instructions overview` before working with tasks.
+Run `backlog instructions overview` before working with items.
 
-## Conventions
+- **Create an item**: `backlog task create "<title>" --type <category> --priority <priority> --desc "<body>"`<!-- same-tracker --> with `--labels origin:agent`<!-- /same-tracker -->.
+- **Create a child**: add `--parent <id>`.
+- **Link to the request**: add `--ref <request-url-or-id>`, or `backlog task edit <id> --add-ref <ref>`.
+- **Record discovered work**: create the item with `--draft` and make `Discovered from: <id>` the first description line.
+- **Set blockers**: `backlog task edit <id> --dep <comma-separated-blocker-ids>`. Include the existing blockers that still apply.
+- **Read an item**: `backlog task view <id> --plain`.
+- **List items**: `backlog task list --plain`. List the triage queue with `backlog draft list`.
+- **Claim an item**: `backlog task edit <id> --status "In Progress" --assignee <your-name>`.
+- **Add or remove labels**: `backlog task edit <id> --add-label <label>` or `--remove-label <label>`.
+- **Comment**: `backlog task edit <id> --comment "<text>"`.
+- **Milestone**: `backlog task edit <id> --milestone <name>`, with a name from `backlog milestone list`.
+- **Finish**: `backlog task edit <id> --status Done`.
+  <!-- no-adr -->
+- **Record a decision**: `backlog decision create "<title>" --context "<text>" --decision "<text>" --consequences "<text>"`.
+  <!-- /no-adr -->
 
-- Publish an issue or spec with `backlog task create "<title>" --desc "<body>"`.
-- Fetch a ticket with `backlog task view <id> --plain`.
-- List tickets with `backlog task list --plain`.
-- Create a child task with `backlog task create "<title>" --parent <id>`.
-- Set blockers with `backlog task edit <id> --dep <comma-separated-blocker-ids>`. Include any existing blockers that still apply.
-- Add or remove labels with `backlog task edit <id> --add-label <label>` or `backlog task edit <id> --remove-label <label>`.
-- Add a comment with `backlog task edit <id> --comment "<text>"`.
-- Mark verified work done with `backlog task edit <id> --status "<final-status>"`. Read the configured statuses with `backlog config get statuses`.
-
-## Wayfinding operations
-
-Use a task labelled `wayfinder:map` for the map. Keep Notes, Decisions-so-far, and Fog in its description.
-
-- Create child tasks with `--parent <map-id>` and label them `wayfinder:<type>`.
-- List child tasks with `backlog task list --parent <map-id> --plain`. Choose the first open and unclaimed task whose blockers reached the final status.
-- Claim the task by setting its status to `In Progress` or the repo's equivalent.
-- Record the answer with `backlog task edit <id> --final-summary "<answer>"`. Set the final status and add a reference to the answer in the map.
+<!-- /agent -->
