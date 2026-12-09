@@ -1,48 +1,32 @@
+<!-- seed: mattpocock/skills setup-matt-pocock-skills v1.3.1/issue-tracker-local.md. Drop this line when writing. -->
 # Issue tracker: Markdown
 
-<!-- human -->
+Issues and specs for this repo live as markdown files in `.scratch/`.
 
-## Human tracker: markdown
+## Conventions
 
-Requests live as markdown files in `.scratch/`, with `origin:human` in `labels`.
+- One feature per directory: `.scratch/<feature-slug>/`
+- The spec is `.scratch/<feature-slug>/spec.md`
+- Implementation issues are one file per ticket at `.scratch/<feature-slug>/issues/<NN>-<slug>.md`, numbered from `01`, never a single combined tickets file
+- Record the issue origin label on a `Labels:` line near the top of each new issue file
+- Record status on a `Status:` line near the top of the issue file. Use the project's triage mapping when configured
+- Comments and conversation history append to the bottom of the file under a `## Comments` heading
 
-- **Create a request**: write `.scratch/<NN>-<slug>.md` with the front matter below and `labels: [origin:human]`.
-- **List requests**: read the files whose `labels` include `origin:human`.
-- **Close a request**: set `status: Done`. Only humans close requests.
+## When a skill says "publish to the issue tracker"
 
-<!-- /human -->
-<!-- agent -->
+Create a new file under `.scratch/<feature-slug>/` (creating the directory if needed).
 
-## Agent tracker: markdown
+## When a skill says "fetch the relevant ticket"
 
-Items live as markdown files in `.scratch/`, one file per item. <!-- same-tracker -->Every item has `origin:agent` in `labels`.<!-- /same-tracker -->
+Read the file at the referenced path. The user will normally pass the path or the issue number directly.
 
-Each file starts with this front matter. Optional fields: `parent`, `dependencies`, `references`, `milestone`, `assignee`, `draft`.
+## Wayfinding operations
 
-```markdown
----
-id: <NN>-<slug>
-title: <title>
-type: epic | feature | task | bug | chore
-status: To Do | In Progress | Blocked | Done
-priority: High | Medium | Low
-parent: <id>
-dependencies: [<id>, ...]
-labels: [<label>, ...]
-references: [<url-or-path>, ...]
-milestone: <name>
-assignee: <name>
-draft: true
----
-```
+Used by `/wayfinder`. The **map** is a file with one **child** file per ticket.
 
-- **Create an item**: write `.scratch/<NN>-<slug>.md`. Number from the highest existing `NN` plus one.
-- **Create a child**: set `parent: <id>`.
-- **Link to the request**: add the request URL or ID to `references`.
-- **Record discovered work**: set `draft: true` and make `Discovered from: <id>` the first description line.
-- **Set blockers**: add the blocker IDs to `dependencies`. Keep the existing blockers that still apply.
-- **Claim an item**: set `status: In Progress` and `assignee: <your-name>`.
-- **Comment**: append under `## Comments` at the bottom of the file.
-- **Finish**: set `status: Done`.
-
-<!-- /agent -->
+- **Map**: `.scratch/<effort>/map.md` (the Notes / Decisions-so-far / Fog body).
+- **Child ticket**: `.scratch/<effort>/issues/NN-<slug>.md`, numbered from `01`, with the question in the body. A `Type:` line records the ticket type (`research`/`prototype`/`grilling`/`task`); a `Status:` line records `claimed`/`resolved`.
+- **Blocking**: a `Blocked by: NN, NN` line near the top. A ticket is unblocked when every file it lists is `resolved`.
+- **Frontier**: scan `.scratch/<effort>/issues/` for files that are open, unblocked, and unclaimed; first by number wins.
+- **Claim**: set `Status: claimed` and save before any work.
+- **Resolve**: append the answer under an `## Answer` heading, set `Status: resolved`, then append a context pointer (gist + link) to the map's Decisions-so-far in `map.md`.

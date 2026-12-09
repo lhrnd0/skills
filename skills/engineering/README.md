@@ -1,4 +1,4 @@
 # Engineering Skills
 
-- [`setup-project`](./setup-project/SKILL.md) - Set up a repo for agent work; today it runs `setup-issue-tracker`.
-- [`setup-issue-tracker`](./setup-issue-tracker/SKILL.md) - Set up a human tracker and an agent tracker (Backlog.md, GitHub, GitLab or markdown), each in shared or local mode.
+- [`setup-project`](./setup-project/SKILL.md) - Configure issue tracking, triage labels, and domain docs under `docs/agents/` for shared mode or `.docs/agents/` for local mode.
+- [`setup-issue-tracker`](./setup-issue-tracker/SKILL.md) - Set up a repo's issue tracker and label issues by origin. It writes the tracker document and adds a reference to `AGENTS.md` or `AGENTS.local.md`.

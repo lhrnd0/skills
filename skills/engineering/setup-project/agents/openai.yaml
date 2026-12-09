@@ -1,5 +1,3 @@
 interface:
   display_name: "Setup Project"
-  short_description: "Set up a repo for agent work"
-policy:
-  allow_implicit_invocation: false
+  short_description: "Configure issue tracking, triage labels, and domain docs"
