@@ -1,4 +1,6 @@
-## Agent skills
+# AGENTS.md
+
+## Agents workflow
 
 ### Issue tracker
 

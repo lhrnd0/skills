@@ -28,10 +28,10 @@ Report what is present and what is missing. Let the user select sections A, B, a
 
 Confirm one mode for those sections. Recommend the current mode when it is clear. Otherwise recommend shared when the user owns the repo or the team agrees to commit the guidance. Recommend local when permission is unclear. Then take the selected sections in order and lead with the recommended choice.
 
-| Mode | References | Setup documents |
-| --- | --- | --- |
-| Shared | `AGENTS.md` | `docs/agents/` |
-| Local | `AGENTS.local.md` | `.docs/agents/` |
+| Mode   | References        | Setup documents |
+| ------ | ----------------- | --------------- |
+| Shared | `AGENTS.md`       | `docs/agents/`  |
+| Local  | `AGENTS.local.md` | `.docs/agents/` |
 
 **Section A: Issue tracker.**
 
@@ -87,7 +87,7 @@ When working in a Git repo, check for `AGENTS.local.md` at the repo root. If it 
 Use this block for new sections. In local mode, replace `docs/agents/` with `.docs/agents/` in each reference. Move any selected inline guidance into its document and replace it with the one-line reference. Preserve unrelated instructions and migrate only the selected documents and references when changing modes. Resolve links inside each document relative to its directory.
 
 ```markdown
-## Agent skills
+## Agents workflow
 
 ### Issue tracker
 
