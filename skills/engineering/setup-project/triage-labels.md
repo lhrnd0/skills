@@ -2,19 +2,19 @@
 
 # Triage Labels
 
-The skills speak in terms of five canonical triage roles. This table maps those roles to the actual label strings used in this repo's trackers. The roles apply to requests and to items.
+This table maps the five canonical triage roles to labels in the issue tracker.
 
-| Label in mattpocock/skills | Label in our tracker | Meaning                                  | Given by        |
-| -------------------------- | -------------------- | ---------------------------------------- | --------------- |
-| `needs-triage`             | `needs-triage`       | Maintainer needs to evaluate this entry  | Humans, agents  |
-| `needs-info`               | `needs-info`         | Waiting on a human for more information  | Humans, agents  |
-| `ready-for-agent`          | `ready-for-agent`    | Fully specified, ready for an AFK agent  | Humans only     |
-| `ready-for-human`          | `ready-for-human`    | Requires human implementation or access  | Humans, agents  |
-| `wontfix`                  | `wontfix`            | Will not be actioned                     | Humans only     |
+| Label in mattpocock/skills | Label in our tracker | Meaning |
+| --- | --- | --- |
+| `needs-triage` | `needs-triage` | Maintainer needs to evaluate the issue |
+| `needs-info` | `needs-info` | More information is required |
+| `ready-for-agent` | `ready-for-agent` | Fully specified and ready for an agent |
+| `ready-for-human` | `ready-for-human` | Requires human implementation or access |
+| `wontfix` | `wontfix` | The issue will not be addressed |
 
 <!-- backlog -->
 
-In Backlog.md, a `needs-triage` item is a draft. A human accepts it with `backlog draft promote <id>`.
+In Backlog.md, a task that needs triage is a draft. Use `backlog draft promote <id>` to accept it.
 
 <!-- /backlog -->
 

@@ -28,15 +28,11 @@ Keep `autoCommit` off. Share tasks by committing and pushing the Markdown files 
 
 ## Template
 
-Use [issue-tracker-backlog.md](templates/issue-tracker-backlog.md). Replace `<backlog-directory>` with the actual task folder. Keep the sentence for the chosen mode and remove all mode markers.
+Use [issue-tracker-backlog.md](templates/issue-tracker-backlog.md). Replace `<backlog-directory>` with the actual task folder. Keep the sentence for the chosen mode. Include the decision command only when the repo has no ADRs. Remove the template markers.
 
 ## Exclude lines (local)
 
 Exclude the actual task folder with a root-relative rule such as `/.backlog/`. If the config lives outside that folder, also exclude its path, such as `/backlog.config.yml`.
-
-## Labels
-
-Backlog.md accepts labels on tasks without pre-creating them. Document applying the issue origin label with `backlog task edit <id> --add-label <label>` when creating a task.
 
 ## Verify
 

@@ -20,7 +20,7 @@ None.
 
 ## Template
 
-`templates/issue-tracker-gitlab.md`. Leave the "MRs as a request surface" flag at **no** and do not raise it.
+Use [issue-tracker-gitlab.md](templates/issue-tracker-gitlab.md). Leave the "MRs as a request surface" flag at **no**.
 
 Identify the GitLab project URL in `issue-tracker.md`. Use `--repo <project-url>` for issue and label commands. Resolve project IDs explicitly in `glab api` examples.
 
@@ -28,11 +28,6 @@ Identify the GitLab project URL in `issue-tracker.md`. Use `--repo <project-url>
 
 None.
 
-## Labels
-
-List the existing labels with `glab label list --repo <project-url>`. Check for `created-by-human` and `created-by-agent`. Create each missing approved origin label with `glab label create --name "<label>" --repo <project-url>`. If permission is missing, report the absent labels.
-
 ## Verify
 
 - `glab issue list --repo <project-url> --per-page 1` succeeds.
-- Both origin labels appear in `glab label list --repo <project-url>`.

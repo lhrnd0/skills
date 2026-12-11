@@ -47,6 +47,8 @@ If `triage` is unavailable, skip this section and preserve any existing label ma
 
 The defaults are `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, and `wontfix`. Collect overrides only when the user wants different names. Use the [triage labels template](triage-labels.md) to draft `triage-labels.md` in the selected directory. For an existing GitHub or GitLab target, list its labels before drafting any additions.
 
+Keep the draft instructions in the template only for Backlog.md. Remove the template comments.
+
 **Section C: Domain docs.**
 
 Put the repo's layout and reading rules in `domain.md` in the selected directory. Default to a single context with a root `GLOSSARY.md` and `docs/adr/`. Keep an existing multi-context layout. Propose one only when the repo has several distinct domains. Use a root `GLOSSARY-MAP.md` to point to each context's glossary and relevant ADR directory.

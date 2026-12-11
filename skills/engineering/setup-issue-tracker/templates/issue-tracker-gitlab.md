@@ -2,31 +2,18 @@
 
 # Issue tracker: GitLab
 
-<!-- human -->
+Issues and specs live in GitLab Issues for `<project-url>`. Use `glab` with `--repo <project-url>` for issue and MR commands.
 
-## Human tracker: GitLab
-
-Requests for this repo live as GitLab issues. Use the [`glab`](https://gitlab.com/gitlab-org/cli) CLI for all operations. Infer the repo from `git remote -v`; `glab` does this automatically when run inside a clone.
-
-Categories map to labels<!-- epics -->, and `epic` maps to GitLab epics<!-- /epics -->:
-
-| Category  | On GitLab  |
-| --------- | ---------- |
-| `epic`    | `<mapped>` |
-| `feature` | `<mapped>` |
-| `task`    | `<mapped>` |
-| `bug`     | `<mapped>` |
-| `chore`   | `<mapped>` |
-
+- **Create an issue**: `glab issue create --title "<title>" --description "<description>"`.
 - **Read an issue**: `glab issue view <number> --comments`. Use `-F json` for machine-readable output.
 - **List issues**: `glab issue list -O json` with appropriate `--label` filters.
 - **Comment on an issue**: `glab issue note <number> --message "..."`. GitLab calls comments "notes".
-- **Read blockers**: `glab api projects/:id/issues/<iid>/links`. <!-- no-blocking-links -->Read the `Blocked by: #<n>` line at the top of the description.<!-- /no-blocking-links -->
-- **Read the parent**: <!-- epics -->the issue's epic in `glab issue view <number> -F json`.<!-- /epics --><!-- no-epics -->the `Part of #<parent>` line at the top of the description.<!-- /no-epics -->
+- **Read blockers**: use `glab api projects/:id/issues/<iid>/links`. If blocking links are unavailable, read the `Blocked by: #<n>` line at the top of the description.
+- **Read the parent**: use `glab issue view <number> -F json` to find the epic. If epics are unavailable, read the `Part of #<parent>` line at the top of the description.
 - **Milestones**: `glab issue update <number> --milestone <name>`, with a name from `glab api projects/:id/milestones`.
 - **Merge requests**: GitLab calls PRs "merge requests". Use `glab mr view`, `glab mr note`, etc., the same shape as `gh pr ...` with `mr` in place of `pr` and `note`/`--message` in place of `comment`/`--body`.
-
-Humans create, label, and close issues. Agents read issues and comment on them.
+- **Apply or remove labels**: use `glab issue update <number> --label "<label>"` or `--unlabel "<label>"`.
+- **Close an issue**: post the reason with `glab issue note`, then run `glab issue close <number>`.
 
 ## Merge requests as a triage surface
 
@@ -41,10 +28,8 @@ Unlike GitHub, GitLab numbers issues and MRs separately, so `#42` is unambiguous
 
 ## When a skill says "publish to the issue tracker"
 
-Create an item in the agent tracker. Create a GitLab issue only when a human asks for one.
+Create a GitLab issue in the configured project.
 
 ## When a skill says "fetch the relevant ticket"
 
-Run `glab issue view <number> --comments`, or read the item in the agent tracker.
-
-<!-- /human -->
+Read the issue in the configured project.

@@ -20,7 +20,7 @@ None.
 
 ## Template
 
-`templates/issue-tracker-github.md`. Leave the "PRs as a request surface" flag at **no** and do not raise it.
+Use [issue-tracker-github.md](templates/issue-tracker-github.md). Leave the "PRs as a request surface" flag at **no**.
 
 Identify the GitHub repo in `issue-tracker.md`. Use `--repo <target>` for issue and label commands. Use the confirmed repo path and host in `gh api` examples.
 
@@ -28,11 +28,6 @@ Identify the GitHub repo in `issue-tracker.md`. Use `--repo <target>` for issue 
 
 None.
 
-## Labels
-
-List the existing labels with `gh label list --repo <target> --json name`. Check for `created-by-human` and `created-by-agent`. Create each missing approved origin label with `gh label create "<label>" --repo <target>`. If permission is missing, report the absent labels.
-
 ## Verify
 
 - `gh issue list --repo <target> --limit 1` succeeds.
-- Both origin labels appear in `gh label list --repo <target>`.

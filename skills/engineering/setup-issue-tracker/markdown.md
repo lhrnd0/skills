@@ -22,17 +22,13 @@ Nothing beyond the shared sections.
 
 ## Template
 
-`templates/issue-tracker-markdown.md`.
+Use [issue-tracker-markdown.md](templates/issue-tracker-markdown.md).
 
 Identify Markdown as the tracker in `issue-tracker.md`.
 
 ## Exclude lines (local)
 
 `.scratch/`.
-
-## Labels
-
-Document the issue origin label on a `Labels:` line near the top of each new issue file. Triage state stays on its own `Status:` line. Markdown labels need no registry.
 
 ## Verify
 
